@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.uniplaner.twa",
+      "sha256_cert_fingerprints": [
+        "5D:64:90:23:8D:E2:91:4E:BC:3A:71:6E:D5:48:5C:85:4F:E6:12:31:BF:F3:29:C4:50:25:00:EE:A9:D3:6F:93"
+      ]
+    }
+  }
+]

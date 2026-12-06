@@ -1,0 +1,14 @@
+# signing key and secrets: never commit
+android/keystore.properties
+android/*.keystore
+android/local.properties
+tools/.test-account
+
+# build output
+android/.gradle/
+android/build/
+android/app/build/
+android/.kotlin/
+*.apk
+!/Uni-Planer.apk
+.claude/settings.local.json
