@@ -1,6 +1,7 @@
 # Uni-Planer
 
-Stundenplan, Aufgaben, Prüfungen und Noten – als installierbare App für Windows und Android,
+Stundenplan (auch 14-tägig: gerade/ungerade KW), Aufgaben, Übungsblätter mit Punkten und Zulassung,
+Prüfungen und Noten – mit Import aus Screenshots, als installierbare App für Windows und Android,
 funktioniert offline und gleicht sich über ein Konto zwischen allen Geräten ab.
 
 - **Web-App / Windows:** https://zpanda6985.github.io (in Edge oder Chrome „App installieren“)
@@ -15,12 +16,25 @@ funktioniert offline und gleicht sich über ein Konto zwischen allen Geräten ab
 | `manifest.webmanifest`, `icons/` | App-Name, Farben, Icons |
 | `.well-known/assetlinks.json` | erlaubt der APK den Vollbildmodus ohne Adresszeile |
 | `android/` | Android-Projekt (Trusted Web Activity) für die APK |
+| `supabase/functions/import-screenshots/` | Server-Funktion: liest Screenshots mit Claude aus |
 | `tools/` | Icon-Generator und lokaler Testserver |
 | `claude-artifact/` | frühere Version, die als Claude-Artifact lief |
 
 Daten: Supabase-Projekt „Uni-Planer“, Tabelle `public.items` (eine Zeile pro Fach/Aufgabe/Prüfung,
 Row Level Security: jede:r sieht nur die eigenen Zeilen). Der Schlüssel in `index.html` ist der
 öffentliche „publishable key“ und darf im Code stehen.
+
+## Screenshot-Import
+
+Die App verkleinert die Bilder auf dem Gerät und schickt sie an die Supabase-Funktion
+`import-screenshots`. Die fragt Claude (`claude-opus-5-5`) und gibt Fächer, Termine, Abgaben und
+Prüfungen zurück; die App zeigt alles zur Kontrolle, bevor etwas gespeichert wird.
+
+- Nur für angemeldete Konten (die Funktion prüft das Anmelde-Token).
+- Braucht das Secret `ANTHROPIC_API_KEY` im Supabase-Dashboard unter
+  Edge Functions → Secrets. Der Schlüssel steht nirgends im Code.
+- Optional `IMPORT_ALLOWED_EMAILS` (kommagetrennt), damit nur bestimmte Konten importieren dürfen.
+- Neu ausrollen nach Änderungen: `supabase functions deploy import-screenshots`.
 
 ## Updates ausliefern
 

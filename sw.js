@@ -2,7 +2,7 @@
 // App files: network first (so every start online gets the newest version = automatic
 // updates), falling back to the cached copy when offline or the network is too slow.
 // Fonts: cache first. Supabase API calls are never cached (the app syncs those itself).
-const CACHE = 'uniplaner-v2';
+const CACHE = 'uniplaner-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
